@@ -11,10 +11,10 @@
 set -euo pipefail
 module load BCFtools/1.23.1-GCC-15.2.0
 
-REF_IN=/gorilla/proj/northadapt/data/reference/filtered/03_MAF_filter
-TARGET_IN=/gorilla/proj/northadapt/data/target/filtered/03_MAF_filter
-REF_OUT=/gorilla/proj/northadapt/data/reference/filtered/04_transversion_filter
-TARGET_OUT=/gorilla/proj/northadapt/data/target/filtered/04_transversion_filter
+REF_IN=/gorilla/proj/northadapt/data/fynn/reference/03_MAF_filter
+TARGET_IN=/gorilla/proj/northadapt/data/fynn/target/03_MAF_filter
+REF_OUT=/gorilla/proj/northadapt/data/fynn/reference/04_transversion_filter
+TARGET_OUT=/gorilla/proj/northadapt/data/fynn/target/04_transversion_filter
 
 CHR=$SLURM_ARRAY_TASK_ID
 THREADS=4
