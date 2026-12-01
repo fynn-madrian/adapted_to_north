@@ -2,33 +2,7 @@
 
 ## 1. QC Filtering
 
-### Step 00: Remove samples without metadata
-
-Run sbatch `QC_filtering/00_remove_meta.sh` from repo root.
-
-Removes individuals originally in the target data that lacks meta data information.
-
-**Input:** 
-- `/proj/northadapt/data/target/raw/merge_ibd.vcf.gz`
-
-**Output:**
-- `/proj/northadapt/data/target/filtered/00_meta_exclude/`
-
-### Step 01: SNP filter 
-
-Run `QC_filtering/01_SNP_filter.sh` from repo root. 
-
-Filters target and reference data on SNP quality. Both datasets are filtered on bialleic SNPs, `INFO >= 0.8` and `SMAX(FMT/GP) >= 0.99`. Reference panel is additionally filtered on `MASK_1000G=1`. 
-
-**Input:** 
-- `/proj/northadapt/data/target/filtered/00_meta_exclude/target_filtered.vcf.gz`
-- `/proj/northadapt/data/reference/raw/`
-
-**Output:**
-- `/proj/northadapt/data/target/filtered/01_SNP_filter_with_gp`
-- `/proj/northadapt/data/reference/filtered/01_SNP_filter_with_gp`
-
-### Step 02: Target relatedness (KING)
+### Target relatedness of individuals (KING)
 
 Run `sbatch QC_filtering/03_related_filter.sh` from the repo root.
 
@@ -38,9 +12,41 @@ The shared folder is `/gorilla/proj/northadapt/data/target/filtered/03_related_f
 - [42 proposed exclusions](QC_filtering/king_results/exclude_target_ids.txt)
 - [Papers and supplementary materials](QC_filtering/king_results/README.md#papers-and-supplementary-materials)
 
-### Step 03: MAF filtering of SNPs
+### Step 00: Pick cohorts
 
-Run `sbatch /QC_filtering/03_MAF_filter.sh` from the repo root.
+Run sbatch `QC_filtering/00_pick_cohorts.sh` from repo root.
+
+- Removes individuals originally in the target data that lacks meta data information. 
+- Removes individuals from the refernce data if they are also in the target data. 
+- Keep only the target individuals that are in the population groups HG_EuropeW, HG_EuropeE, Nomad_Steppe_early or Farmer_Iran. 
+
+**Input:** 
+- Raw target data: `/proj/northadapt/data/target/raw/merge_ibd.vcf.gz`
+- Raw ref data in `/gorilla/proj/northadapt/data/reference/raw/`
+- remove_ids `/adapted_to_north/remove_ids.txt`
+- king_ids (from relatedness analysis) `/adapted_to_north/QC_filtering/king_results/exclude_target_ids.txt`
+- keep_ref (from relatedness analysis) `/home/fynn/adapted_to_north/QC_filtering/keep_samples.txt`
+
+**Output:**
+- results in `/proj/northadapt/data/target/filtered_261201/00_individuals/` and `/proj/northadapt/data/reference/filtered_261201/00_individuals/`
+
+### Step 01: SNP filter 
+
+Run `QC_filtering/01_SNP_filter.sh` from repo root. 
+
+Filters target and reference data on SNP quality. Reference data is filtered on bialleic SNPs, `INFO >= 0.8` and `MASK_1000G=1`. The target data is masked based on the ratio of overall genotype posterior probability (GP). If more than 10% (`MISS_MAX=0.10`) of the individuals have a GP of 95% (`GP_MIN=0.95`) for a specific SNP, the SNP is removed from the target dataset. 
+
+**Input:** 
+- Target `/proj/northadapt/data/target/filtered_261201/00_individuals/target_filtered.vcf.gz`
+- Reference `/proj/northadapt/data/reference/filtered_261201/00_individuals/`
+
+**Output:**
+- `/proj/northadapt/data/target/filtered_261201/01_SNP_filter/`
+- `/proj/northadapt/data/reference/filtered_261201/01_SNP_filter/`
+
+### Step 02: MAF filtering of SNPs
+
+Run `sbatch /QC_filtering/02_MAF_filter.sh` from the repo root.
 
 Merges reference and target dataset for each chromosome in parallell, removes SNP sites not found in both and applies filter of `MAF >= 0.01` on the remaining SNPs. This is done in 5 steps: 
 1. Creates temporary folders per chromosome. 
@@ -50,24 +56,24 @@ Merges reference and target dataset for each chromosome in parallell, removes SN
 5. Writes a one line count table per chromosome and stops if outputs do not agree. 
 
 **Input:**
-- Target data `/proj/northadapt/data/target/filtered/02_related_filter/target_filtered.vcf.gz`
-- Reference data by chromosome from `/proj/northadapt/data/reference/filtered/01_SNP_filter_with_gp`
+- Target data `/proj/northadapt/data/target/filtered_261201/01_SNP_filter/target_filtered.vcf.gz`
+- Reference data by chromosome from `/proj/northadapt/data/reference/filtered_261201/01_SNP_filter/`
 
 **Output:**
-- Tagret data by chromosome in `/proj/northadapt/data/target/filtered/03_MAF_filter/`
-- Reference data by chromosome in `/proj/northadapt/data/reference/filtered/03_MAF_filter/`
-- Count tables by chromosome `/proj/northadapt/data/target/filtered/03_MAF_filter/counts_chr*.tsv`
+- Tagret data by chromosome in `/proj/northadapt/data/target/filtered_261201/02_MAF_filter/`
+- Reference data by chromosome in `/proj/northadapt/data/reference/filtered_261201/02_MAF_filter/`
+- Count tables by chromosome `/proj/northadapt/data/target/filtered_261201/02_MAF_filter/counts_chr*.tsv`
 
-### Step 04: Transversion filter 
+### Step 03: Transversion filter 
 
-Run `/QC_filtering/04_transversion_filter.sh` from the repo root. 
+Run `/QC_filtering/03_transversion_filter.sh` from the repo root. 
 
 Removes all transition SNPs from the target and reference data. Done as the last filter because originally a sanity check, however, will proceed with only the transversions in downstream analysis. 
 
 **Input:** 
-- Target data by chromosome in `/proj/northadapt/data/target/filtered/03_MAF_filter/`
-- Reference data by chromosome in `/proj/northadapt/data/reference/filtered/03_MAF_filter`
+- Target data by chromosome in `/proj/northadapt/data/target/filtered_261201/02_MAF_filter/`
+- Reference data by chromosome in `/proj/northadapt/data/reference/filtered_261201/02_MAF_filter`
 
 **Output:** 
-- Target data by chromosome in `/proj/northadapt/data/target/filtered/04_transversion_filter/`
-- Reference data by chromosome in `/proj/northadapt/data/reference/filtered/04_transversion_filter`
+- Target data by chromosome in `/proj/northadapt/data/target/filtered_261201/03_transversion_filter/`
+- Reference data by chromosome in `/proj/northadapt/data/reference/filtered_261201/03_transversion_filter`
