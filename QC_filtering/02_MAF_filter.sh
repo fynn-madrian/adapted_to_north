@@ -14,13 +14,13 @@ CHR=$SLURM_ARRAY_TASK_ID
 MAF_MIN=0.01
 THREADS=4
 
-REF_IN=/gorilla/proj/northadapt/data/fynn/reference/02_remove_related
-TARGET_IN=/gorilla/proj/northadapt/data/fynn/target/02_remove_related
-REF_OUT=/gorilla/proj/northadapt/data/fynn/reference/03_MAF_filter
-TARGET_OUT=/gorilla/proj/northadapt/data/fynn/target/03_MAF_filter
+REF_IN=/gorilla/proj/northadapt/data/fynn/reference/01_SNP_filter
+TARGET_IN=/gorilla/proj/northadapt/data/fynn/target/01_SNP_filter
+REF_OUT=/gorilla/proj/northadapt/data/fynn/reference/02_MAF_filter
+TARGET_OUT=/gorilla/proj/northadapt/data/fynn/target/02_MAF_filter
 
-REF_FILE=$REF_IN/${CHR}.filtered.vcf.gz
-TARGET_FILE=$TARGET_IN/target_filtered.vcf.gz
+REF_FILE=$REF_IN/${CHR}.SNPfilter.vcf.gz
+TARGET_FILE=$TARGET_IN/target.SNPfilter.vcf.gz
 
 TMP=$TARGET_OUT/tmp_chr${CHR}
 mkdir -p $TMP
