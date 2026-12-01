@@ -4,7 +4,7 @@
 
 ### Target relatedness of individuals (KING)
 
-Run `sbatch QC_filtering/03_related_filter.sh` from the repo root.
+Run `sbatch QC_filtering/related_filter.sh` from the repo root.
 
 The shared folder is `/gorilla/proj/northadapt/data/target/filtered/03_related_filter/`. KING reads `king_markers/markers.vcf.gz` (198 targets, 92,862 phased markers) and writes `king_<jobid>.kin0` there.
 
@@ -34,7 +34,7 @@ Run sbatch `QC_filtering/00_pick_cohorts.sh` from repo root.
 
 Run `QC_filtering/01_SNP_filter.sh` from repo root. 
 
-Filters target and reference data on SNP quality. Reference data is filtered on bialleic SNPs, `INFO >= 0.8` and `MASK_1000G=1`. The target data is masked based on the ratio of overall genotype posterior probability (GP). If more than 10% (`MISS_MAX=0.10`) of the individuals have a GP of 95% (`GP_MIN=0.95`) for a specific SNP, the SNP is removed from the target dataset. 
+Filters target and reference data on SNP quality. Reference and target data is filtered on bialleic SNPs, `INFO >= 0.8` and the reference is additionally filtered on `MASK_1000G=1`. The target data is masked based on the ratio of overall genotype posterior probability (GP). If more than 10% (`MISS_MAX=0.10`) of the individuals have a GP of 95% (`GP_MIN=0.95`) for a specific SNP, the SNP is removed from the target dataset. 
 
 **Input:** 
 - Target `/proj/northadapt/data/target/filtered_261201/00_individuals/target_filtered.vcf.gz`
