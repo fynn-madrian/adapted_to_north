@@ -1,5 +1,37 @@
 # Adapted to the North
 
+The repo is organized by analysis. Each numbered step keeps its job script and
+short README together. The QC guides include the command and filter settings
+for every step. [All QC steps](QC/README.md)
+
+```text
+adapted_to_north/
+├── README.md
+├── QC/
+│   ├── README.md
+│   ├── run.sh
+│   ├── 00_relatedness/
+│   ├── 01_pick_cohort/
+│   ├── 02_snp_filter/
+│   ├── 03_mask_gp/
+│   ├── 04_shared_maf/
+│   ├── 05_transversions/
+│   └── 06_restore_phased/
+├── PCA_ADMIXTURE/
+│   ├── README.md
+│   ├── 01_pca/
+│   └── 02_admixture/
+├── SparsePainter/
+│   ├── README.md
+│   ├── paint_target.sbatch
+│   ├── paint_reference.sbatch
+│   ├── common.sh
+│   └── interpolate_map.R
+└── inputs/
+    ├── reference/reference_groups.tsv
+    └── target/metadata_exclusions.txt
+```
+
 ## Analysis workflow
 
 Start with `bash QC/run.sh` from the repository root on Pelle. It prints the

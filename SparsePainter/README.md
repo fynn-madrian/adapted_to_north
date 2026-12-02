@@ -11,7 +11,7 @@ single-chromosome test.
 sbatch --array=1 SparsePainter/paint_target.sbatch "$run"
 ```
 
-Run the two planned analyses on chromosomes 1–22.
+Run either mode independently after QC step 06. Both use four threads per chromosome on autosomes 1–22.
 
 ```bash
 sbatch SparsePainter/paint_target.sbatch "$run"
@@ -37,10 +37,10 @@ sample order from `/gorilla/proj/northadapt/data/reference/reference_groups.tsv`
 with the [repository manifest](../inputs/reference/reference_groups.tsv) as a
 fallback.
 
-| Script | What it writes |
-| --- | --- |
-| [Target vs. reference](paint_target.sbatch) | Local ancestry probabilities, average copying per SNP and individual, AAS, and LDAS. |
-| [Reference vs. reference](paint_reference.sbatch) | Average copying per individual, chunk counts, and chunk lengths from leave-one-out painting. |
+| Script | Parameters | What it writes |
+| --- | --- | --- |
+| [Target vs. reference](paint_target.sbatch) | `-aveind -aveSNP -AAS -LDAS -prob` | Local ancestry probabilities, average copying per SNP and individual, AAS, and LDAS. |
+| [Reference vs. reference](paint_reference.sbatch) | `-loo -aveind -chunkcount -chunklength` | Average copying per individual, chunk counts, and chunk lengths from leave-one-out painting. |
 
 Results go to `/gorilla/proj/northadapt/private/$USER/sparsepainter-<job>/<mode>/chr<chromosome>/`.
 Slurm logs go to `sparsepainter-<job>_<chromosome>.log` in the same private project directory.

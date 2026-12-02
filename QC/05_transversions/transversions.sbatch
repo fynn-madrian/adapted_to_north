@@ -9,7 +9,7 @@
 set -eo pipefail
 module load BCFtools/1.23.1-GCC-15.2.0
 
-chr=${SLURM_ARRAY_TASK_ID:?Submit this script through QC/run.sh}
+chr=${SLURM_ARRAY_TASK_ID:?Submit with sbatch}
 run=${1:?Pass the QC run directory}
 
 in="$run/04_shared_maf/output/chr$chr"

@@ -1,113 +1,32 @@
 # QC pipeline
 
+Each step links to its command, parameters and outputs.
+
 | Step | What it does |
 | --- | --- |
 | [00 Relatedness](00_relatedness/README.md) | KING review and target exclusions. |
-| [01 Pick cohorts](01_pick_cohort/) | Apply target exclusions and the reference keep list. |
-| [02 Filter SNPs](02_snp_filter/) | Keep biallelic SNPs and apply the INFO and reference filters. |
-| [03 Mask GP](03_mask_gp/) | Mask GP below 0.95 and keep SNPs with at least 90% call rate in each cohort. |
-| [04 Filter shared SNPs and MAF](04_shared_maf/) | Match SNPs across cohorts and keep joint MAF ≥ 1% using masked calls. |
-| [05 Keep transversions](05_transversions/) | Write the masked panels for PCA and ADMIXTURE. |
-| [06 Restore phased calls](06_restore_phased/) | Retrieve the original phased calls at the retained SNPs for SparsePainter. |
+| [01 Pick cohorts](01_pick_cohort/README.md) | Apply target exclusions and the reference keep list. |
+| [02 Filter SNPs](02_snp_filter/README.md) | Keep biallelic SNPs and apply the INFO and reference filters. |
+| [03 Mask GP](03_mask_gp/README.md) | Mask GP below 0.95 and keep SNPs with at least 90% call rate in each cohort. |
+| [04 Filter shared SNPs and MAF](04_shared_maf/README.md) | Match SNPs across cohorts and keep joint MAF ≥ 1% using masked calls. |
+| [05 Keep transversions](05_transversions/README.md) | Write the masked panels for PCA and ADMIXTURE. |
+| [06 Restore phased calls](06_restore_phased/README.md) | Retrieve the original phased calls at the retained SNPs for SparsePainter. |
 
 Run `bash QC/run.sh` from the repo root on Pelle to submit steps 01–06 in
 order. The script prints the private run directory, referred to below as
 `$run`. Each step writes its files and Slurm logs to its own `output/` folder.
 
-### Step 00 — Target relatedness of individuals (KING)
+### Rerun one step
 
-KING estimates pairwise kinship for 198 targets using 92,862 markers from an
-earlier QC run. Step 01 uses the existing exclusion list. Rerun KING separately
-when reviewing those exclusions.
+From the repository root, set `run` to the existing private QC run directory.
+For example, to rerun GP masking for chromosome 7 using that run's step 02 outputs:
 
-**Input**
+```bash
+sbatch --array=7 --output="$run/03_mask_gp/output/logs/%A_%a.log" \
+    QC/03_mask_gp/mask_gp.sbatch "$run"
+```
 
-- Shared KING marker panel under `/gorilla/proj/northadapt/data/target/filtered_261123/02_related_filter/king_markers/`
-
-**Output**
-
-- [Pairwise results](00_relatedness/output/qc_kinship.kin0)
-- [42 proposed exclusions](00_relatedness/output/exclude_target_ids.txt)
-- [Review methods and supporting evidence](00_relatedness/README.md)
-
-### Step 01 — Pick cohorts
-
-Removes targets on the metadata and KING exclusion lists and keeps reference
-samples on the reference keep list.
-
-**Input**
-
-- Raw target data at `/gorilla/proj/northadapt/data/target/raw/merge_ibd.vcf.gz`
-- Raw reference data at `/gorilla/proj/northadapt/data/reference/raw/`
-- [Cohort files](../README.md#cohort-files) for reference sample IDs, target metadata exclusions, and KING exclusions
-
-**Output**
-
-- Target and reference BCFs and sample counts in `$run/01_pick_cohort/output/chrN/`
-
-### Step 02 — SNP filter
-
-Keeps biallelic SNPs and applies the INFO cutoff of 0.80. The reference also
-uses the no-flag sample list and the 1000 Genomes mask.
-
-**Input**
-
-- Target and reference BCFs from step 01
-- `/gorilla/proj/northadapt/data/reference/raw/noflag.inds.txt`
-
-**Output**
-
-- Target and reference SNP-only BCFs with original genotypes in `$run/02_snp_filter/output/chrN/`
-
-### Step 03 — GP masking and call rate
-
-Sets calls with GP below 0.95 to missing. Keeps SNPs with at least 90% call
-rate after masking in each cohort.
-
-**Input**
-
-- Target and reference SNP-only BCFs from step 02
-
-**Output**
-
-- Masked target and reference BCFs in `$run/03_mask_gp/output/chrN/`
-
-### Step 04 — Filter shared SNPs and MAF
-
-Matches target and reference SNPs by chromosome, position, REF and ALT.
-Calculates joint MAF from the remaining genotype calls and keeps SNPs with
-MAF ≥ 1%.
-
-**Input**
-
-- Masked target and reference BCFs from step 03
-
-**Output**
-
-- Joint MAF-filtered BCF and cohort sample lists in `$run/04_shared_maf/output/chrN/`
-
-### Step 05 — Transversion filter
-
-Removes transitions and splits the masked panel into target and reference
-files for PCA and ADMIXTURE.
-
-**Input**
-
-- Joint MAF-filtered BCF and cohort sample lists from step 04
-
-**Output**
-
-- Joint BCF and masked target and reference VCFs in `$run/05_transversions/output/chrN/`
-
-### Step 06 — Restore phased calls
-
-Retrieves the original phased calls at the exact SNPs retained in step 05.
-These VCFs are the inputs for SparsePainter preparation.
-
-**Input**
-
-- Original calls from step 02, cohort sample lists from step 04 and retained SNPs from step 05
-
-**Output**
-
-- Phased target and reference VCFs in `$run/06_restore_phased/output/chrN/`
+Omit `--array=7` to rerun that step for all 22 autosomes. For step 01, also
+pass `"$PWD"` after `"$run"` so it can find the repository's cohort files.
+A direct submission replaces the selected step's outputs for those chromosomes.
+Submit dependent steps separately if they need to use the new results.
