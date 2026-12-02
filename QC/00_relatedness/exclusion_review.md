@@ -1,16 +1,16 @@
-# Target KING results
+# Target relatedness exclusion review
 
 KING flagged 4,217 of 19,503 pairs at kinship ≥ 0.0442. For the primary PCA, we used 183 pairs supported by Rajiv or published evidence. We kept the largest possible cohort, using sequencing coverage to break ties. This gives 42 proposed exclusions and 156 people for the primary PCA. All 198 remain in the shared genotype VCF pending client approval.
 
 | File | Contents |
 | --- | --- |
-| [KING table](qc_kinship.kin0) | All pairwise estimates |
-| [Supporting pairs](supporting_pairs.tsv) | Evidence for each of the 183 pairs |
-| [Decisions](decisions.tsv) | Proposed decision, sequencing coverage and retained relatives for each target |
-| [Sample IDs](sample_ids.tsv) | Short sample name and exact VCF ID |
-| [Exclusion list](exclude_target_ids.txt) | 42 target IDs, one per line |
+| [KING table](output/qc_kinship.kin0) | All pairwise estimates |
+| [Supporting pairs](output/supporting_pairs.tsv) | Evidence for each of the 183 pairs |
+| [Decisions](output/decisions.tsv) | Proposed decision, sequencing coverage and retained relatives for each target |
+| [Sample IDs](output/sample_ids.tsv) | Short sample name and exact VCF ID |
+| [Exclusion list](output/exclude_target_ids.txt) | 42 target IDs, one per line |
 
-The marker VCF came from the shared step 01 INFO-filtered target VCF. We kept transversions with at most 10% missing genotypes and at least 5% minor allele frequency, then LD-pruned with PLINK (`--indep-pairwise 50 10 0.1`). The selected records retain the original phased genotypes. [Run KING](../../README.md)
+The marker VCF came from the shared step 01 INFO-filtered target VCF. We kept transversions with at most 10% missing genotypes and at least 5% minor allele frequency, then LD-pruned with PLINK (`--indep-pairwise 50 10 0.1`). The selected records retain the original phased genotypes.
 
 In the decisions table, `coverage_x` is average nuclear sequencing depth. For an excluded person, `retained_relatives` names the people kept from their supported pairs. We left that field blank for retained people.
 
@@ -18,7 +18,7 @@ In the decisions table, `coverage_x` is average nuclear sequencing depth. For an
 
 We matched published sample aliases and Rajiv’s IDs to the 198 target IDs, then looked up each pair in the KING table in either order. We kept pairs with KING ≥ 0.0442 and client or published documentation of first- through third-degree kinship. Our rule was to count a pair as supported by Mattila’s Table S12 only when both READv2 and KIN classified the two people as third-degree relatives or closer. We counted each pair once and recorded all matching sources.
 
-Seersholm Table S9 supplied 168 pairs. Figure S2 and the AADR annotation supported one more (FRA042 and FRA022). Mattila supplied eight pairs, Fraser supplied three further pairs and corroborated two of Mattila’s, and Rajiv supplied three. These sum to 183 unique pairs. Both tables use short sample names. [Sample IDs](sample_ids.tsv) maps each name to its full VCF ID. For example, Mattila S12 row 5 identifies ajv23a and ajv23b as parent and child, and their KING estimate is 0.220252.
+Seersholm Table S9 supplied 168 pairs. Figure S2 and the AADR annotation supported one more (FRA042 and FRA022). Mattila supplied eight pairs, Fraser supplied three further pairs and corroborated two of Mattila’s, and Rajiv supplied three. These sum to 183 unique pairs. Both tables use short sample names. [Sample IDs](output/sample_ids.tsv) maps each name to its full VCF ID. For example, Mattila S12 row 5 identifies ajv23a and ajv23b as parent and child, and their KING estimate is 0.220252.
 
 ## Papers and supplementary materials
 
