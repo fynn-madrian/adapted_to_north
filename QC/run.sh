@@ -7,7 +7,7 @@ run=$(mktemp -d "$private/qc_masked_XXXXXX")
 echo "QC outputs: $run"
 
 previous=
-for stage in 01_* 02_* 03_* 04_* 05_* 06_*; do
+for stage in 01_* 02_* 03_* 04_* 05_* 06_* 07_*; do
     logs="$run/$stage/output/logs"
     mkdir -p "$logs"
     options=(--parsable --job-name="$stage" --output="$logs/%A_%a.log")
