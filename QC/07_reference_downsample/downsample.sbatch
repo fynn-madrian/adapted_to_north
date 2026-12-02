@@ -33,7 +33,7 @@ seed=127 # for reproducibility
 
 groups="$root/inputs/reference/reference_groups.tsv"  # sample<TAB>population
 in="$run/06_restore_phased/output/chr$chr"
-out="$run/07_downsample/output/chr$chr"
+out="$run/07_reference_downsample/output/chr$chr"
 
 mkdir -p "$out"
 work=$(mktemp -d "$out/.07.XXXXXX")
