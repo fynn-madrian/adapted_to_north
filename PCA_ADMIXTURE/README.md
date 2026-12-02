@@ -1,7 +1,7 @@
 # PCA and ADMIXTURE
 
 From the repository root on Pelle, set `run` to the absolute path printed by
-`QC/submit.sh`. Once QC step 05 has finished:
+`QC/run.sh`. Once QC step 05 has finished:
 
 ```bash
 mkdir -p "$run/PCA_ADMIXTURE/logs"
@@ -17,4 +17,6 @@ sbatch --dependency="afterok:${pca%%;*}" --output="$run/PCA_ADMIXTURE/logs/admix
   logs and files under `02_admixture/output/K*/`. To run only K = 4, add
   `--array=4` to the ADMIXTURE submission.
 
-Outputs are under `$run/PCA_ADMIXTURE/`.
+Both plotting scripts use the shared cohort labels at
+`/gorilla/proj/northadapt/data/target/target_cohorts.tsv`. Outputs go under
+`$run/PCA_ADMIXTURE/`.

@@ -9,11 +9,11 @@
 set -eo pipefail
 module load BCFtools/1.23.1-GCC-15.2.0
 
-chr=${SLURM_ARRAY_TASK_ID:?Submit this script through QC/submit.sh}
-qc=${1:?Pass the QC output directory}
+chr=${SLURM_ARRAY_TASK_ID:?Submit this script through QC/run.sh}
+run=${1:?Pass the QC run directory}
 
-in="$qc/03_mask_gp/output/chr$chr"
-out="$qc/04_shared_maf/output/chr$chr"
+in="$run/03_mask_gp/output/chr$chr"
+out="$run/04_shared_maf/output/chr$chr"
 mkdir -p "$out"
 cd "$out"
 

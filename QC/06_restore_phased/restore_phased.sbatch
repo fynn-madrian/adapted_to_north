@@ -9,12 +9,12 @@
 set -eo pipefail
 module load BCFtools/1.23.1-GCC-15.2.0
 
-chr=${SLURM_ARRAY_TASK_ID:?Submit this script through QC/submit.sh}
-qc=${1:?Pass the QC output directory}
-source="$qc/02_snp_filter/output/chr$chr"
-samples="$qc/04_shared_maf/output/chr$chr"
-masked="$qc/05_transversions/output/chr$chr/joint.transversions.bcf"
-out="$qc/06_restore_phased/output/chr$chr"
+chr=${SLURM_ARRAY_TASK_ID:?Submit this script through QC/run.sh}
+run=${1:?Pass the QC run directory}
+source="$run/02_snp_filter/output/chr$chr"
+samples="$run/04_shared_maf/output/chr$chr"
+masked="$run/05_transversions/output/chr$chr/joint.transversions.bcf"
+out="$run/06_restore_phased/output/chr$chr"
 
 mkdir -p "$out"
 work=$(mktemp -d "$out/.restore.XXXXXX")
