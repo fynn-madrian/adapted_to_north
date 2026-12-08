@@ -13,3 +13,5 @@
 *.fam
 *.bed
 *.fai
+statistical_analysis/output
+statistical_analysis/ehh_output
