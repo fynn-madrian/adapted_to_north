@@ -21,7 +21,8 @@ declare -A counts=(
     [HG_EuropeW]=30
     [HG_EuropeE]=30
     [Nomad_Steppe_early]=30
-    [Farmer_Iran]=10
+    [Farmer_Iran]=14
+    [Anatolian_Neolithic]=8
 )
 
 

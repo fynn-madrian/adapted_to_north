@@ -12,7 +12,7 @@ Each step links to its command, parameters and outputs.
 | [05 Keep transversions](05_transversions/README.md) | Write the masked panels for PCA and ADMIXTURE. |
 | [06 Restore phased calls](06_restore_phased/README.md) | Retrieve the original phased calls at the retained SNPs for SparsePainter. |
 
-Run `bash QC/run.sh` from the repo root on Pelle to submit steps 01–06 in
+Run `bash QC/run.sh` from the repo root on Pelle to submit steps 01–07 in
 order. The script prints the private run directory, referred to below as
 `$run`. Each step writes its files and Slurm logs to its own `output/` folder.
 
@@ -30,3 +30,7 @@ Omit `--array=7` to rerun that step for all 22 autosomes. For step 01, also
 pass `"$PWD"` after `"$run"` so it can find the repository's cohort files.
 A direct submission replaces the selected step's outputs for those chromosomes.
 Submit dependent steps separately if they need to use the new results.
+
+
+
+
