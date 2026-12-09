@@ -6,7 +6,7 @@
 #SBATCH -c 4
 #SBATCH --mem=16G
 #SBATCH -t 03:00:00
-#SBATCH --output=/gorilla/proj/northadapt/private/%u/sparsepainter-%A_%a.log
+#SBATCH --output=/gorilla/proj/northadapt/private/$USER/sparsepainter/sparsepainter-%j/sparsepainter-%A_%a.log
 
 set -eo pipefail
 run=${1:?Pass the QC run directory}
